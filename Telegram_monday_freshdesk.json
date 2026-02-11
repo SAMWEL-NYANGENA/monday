@@ -1,0 +1,298 @@
+{
+  "name": "Telegram/monday/freshdesk",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "boardItem",
+        "boardId": "5091397889",
+        "groupId": "topics",
+        "name": "={{ $('Telegram Trigger').item.json.message.text }}",
+        "additionalFields": {}
+      },
+      "name": "Monday.com",
+      "type": "n8n-nodes-base.mondayCom",
+      "position": [
+        560,
+        176
+      ],
+      "typeVersion": 1,
+      "id": "594535b5-4e1c-4463-9e90-7a5aed054beb",
+      "credentials": {
+        "mondayComApi": {
+          "id": "p48nJeoRfeIcXq9v",
+          "name": "Monday.com account"
+        }
+      },
+      "notes": "This mondayCom node performs automated tasks as part of the workflow."
+    },
+    {
+      "parameters": {
+        "resource": "boardItem",
+        "boardId": "5091397889",
+        "groupId": "topics",
+        "name": "={{$node[\"Telegram Trigger\"].json[\"message\"][\"text\"]}}",
+        "additionalFields": {}
+      },
+      "name": "Monday.com1",
+      "type": "n8n-nodes-base.mondayCom",
+      "position": [
+        576,
+        464
+      ],
+      "typeVersion": 1,
+      "id": "b204b392-c177-40e5-91ea-cd2197456ac8",
+      "credentials": {
+        "mondayComApi": {
+          "id": "p48nJeoRfeIcXq9v",
+          "name": "Monday.com account"
+        }
+      },
+      "notes": "This mondayCom node performs automated tasks as part of the workflow."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$node[\"Telegram Trigger\"].json[\"message\"][\"text\"]}}",
+              "operation": "contains",
+              "value2": "refund"
+            }
+          ]
+        }
+      },
+      "name": "IF1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -160,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "3b47d67a-c258-409a-ad51-022e239d4849",
+      "notes": "This if node performs automated tasks as part of the workflow."
+    },
+    {
+      "parameters": {
+        "requester": "uniqueExternalId",
+        "requesterIdentificationValue": "ABC-124",
+        "options": {
+          "subject": "={{$node[\"IF1\"].json[\"message\"][\"text\"]}}",
+          "tags": "refund"
+        }
+      },
+      "name": "Freshdesk",
+      "type": "n8n-nodes-base.freshdesk",
+      "position": [
+        96,
+        176
+      ],
+      "typeVersion": 1,
+      "id": "60b9f4e9-95bc-4e4c-b774-c9438b8b8b72",
+      "credentials": {
+        "freshdeskApi": {
+          "id": "czxUtP1Jg6Owh3Xs",
+          "name": "Freshdesk account"
+        }
+      },
+      "notes": "This freshdesk node performs automated tasks as part of the workflow."
+    },
+    {
+      "parameters": {
+        "requester": "uniqueExternalId",
+        "requesterIdentificationValue": "ABC-124",
+        "options": {
+          "subject": "={{$node[\"IF1\"].json[\"message\"][\"text\"]}}",
+          "tags": "complaint"
+        }
+      },
+      "name": "Freshdesk1",
+      "type": "n8n-nodes-base.freshdesk",
+      "position": [
+        64,
+        464
+      ],
+      "typeVersion": 1,
+      "id": "9124ea9a-82cc-47bc-9806-42c2fe4841ef",
+      "credentials": {
+        "freshdeskApi": {
+          "id": "czxUtP1Jg6Owh3Xs",
+          "name": "Freshdesk account"
+        }
+      },
+      "notes": "This freshdesk node performs automated tasks as part of the workflow."
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -352,
+        336
+      ],
+      "id": "6f8cd49e-5c8b-4d77-8138-a6982f11a294",
+      "name": "Telegram Trigger",
+      "webhookId": "0b8c9029-7840-486c-94cd-a75f32ef0dc2",
+      "credentials": {
+        "telegramApi": {
+          "id": "iWLs5K28nx075oxU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Hi, thanks for sending this message. We will review your request for refund as soon as possible 💶 💵 💷",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        336,
+        176
+      ],
+      "id": "0a6a61da-dd40-442a-a473-735c6b11f840",
+      "name": "Send a text message2",
+      "webhookId": "cd7d350f-afc4-43d5-a8ed-d7c0c8ffcf45",
+      "credentials": {
+        "telegramApi": {
+          "id": "iWLs5K28nx075oxU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Hi, thanks for sending this. We will review your complaint as soon as possible.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        464
+      ],
+      "id": "eb456a4d-7dab-4105-a0db-a7ca06a82bef",
+      "name": "Send a text message3",
+      "webhookId": "cd7d350f-afc4-43d5-a8ed-d7c0c8ffcf45",
+      "credentials": {
+        "telegramApi": {
+          "id": "iWLs5K28nx075oxU",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## QUICK SETUP GUIDE: TELEGRAM ROUTER\n-  IMPORT: Copy the JSON and paste (Ctrl+V)     \n   directly into your n8n canvas.               \n                                                  \n- TELEGRAM: Create a bot via @BotFather to     \n    get your API Token. Connect it to the        \n     \"Telegram Trigger\" node.                     \n                                                  \n- FRESHDESK: Add your API Key & Domain to      \n     the Freshdesk nodes.                         \n                                                \n- MONDAY: Add your API Token. IMPORTANT:       \n     Open the Monday nodes and change the         \n     \"Board ID\" to match your actual board.       \n                                                  \n - TEST: Click \"Execute Workflow\" and send      \n   your bot a message saying \"refund tes",
+        "height": 368,
+        "width": 432
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -448,
+        208
+      ],
+      "typeVersion": 1,
+      "id": "bdef7c0e-d10e-46f9-b793-d9c34a360323",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Freshdesk": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Freshdesk1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "IF1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF1": {
+      "main": [
+        [
+          {
+            "node": "Freshdesk",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Freshdesk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message3": {
+      "main": [
+        [
+          {
+            "node": "Monday.com1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Monday.com",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "cZTbzfM_ATuaJOmSfJX-O",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "12c575c9-6f07-4ad9-ae8c-e5fe9b3c84c1",
+  "meta": {
+    "instanceId": "45a766f86080c23992c37df8de646399e410c2992d8feccbd652cf00190e5fc0"
+  },
+  "id": "8hmzigFTdjN_fI4MR36MU",
+  "tags": []
+}
